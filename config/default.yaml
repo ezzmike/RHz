@@ -1,0 +1,82 @@
+# RHz — Robinhood Agentic Trading Bot Configuration
+
+robinhood:
+  mcp_url: "https://agent.robinhood.com/mcp/trading"
+  # Account type label used to identify the Agentic trading account
+  agentic_account_label: "agentic"
+
+agent:
+  # LLM provider: "anthropic" or "openai"
+  provider: "anthropic"
+  model: "claude-sonnet-4-20250514"
+  # Maximum tool-call rounds per trading cycle
+  max_iterations: 15
+  temperature: 0.2
+
+strategy:
+  # Primary benchmark for performance comparison
+  benchmark_symbol: "SPY"
+  # Universe of symbols the bot considers (large-cap growth + quality)
+  universe:
+    - SPY   # Benchmark ETF
+    - QQQ   # Nasdaq 100
+    - VOO   # S&P 500 ETF
+    - AAPL
+    - MSFT
+    - NVDA
+    - GOOGL
+    - AMZN
+    - META
+    - AVGO
+    - LLY
+    - JPM
+    - UNH
+    - V
+    - MA
+    - COST
+    - HD
+    - PG
+    - XOM
+    - JNJ
+  # Strategy weights (must sum to 1.0)
+  weights:
+    momentum: 0.45
+    mean_reversion: 0.25
+    quality_factor: 0.30
+  # Rebalance when any position drifts more than this from target
+  rebalance_threshold_pct: 5.0
+  # Minimum conviction score (0-100) to open a new position
+  min_conviction_score: 65
+
+risk:
+  # Maximum fraction of portfolio in a single position
+  max_position_pct: 15.0
+  # Maximum fraction of portfolio in a single sector
+  max_sector_pct: 30.0
+  # Maximum number of concurrent equity positions
+  max_positions: 12
+  # Stop-loss: sell if position is down this % from cost basis
+  stop_loss_pct: 8.0
+  # Take-profit: trim position if up this % from cost basis
+  take_profit_pct: 25.0
+  # Halt trading if daily loss exceeds this % of portfolio
+  max_daily_loss_pct: 3.0
+  # Minimum cash reserve as % of portfolio
+  min_cash_reserve_pct: 5.0
+  # Maximum order size in USD per single trade
+  max_order_usd: 5000.0
+
+execution:
+  # Dry-run mode: analyze and review orders but do not place them
+  dry_run: true
+  # Require review_equity_order before every place_equity_order
+  require_order_review: true
+  # Trading schedule (US Eastern, market hours)
+  schedule_cron: "30 10,14 * * 1-5"  # 10:30 AM and 2:30 PM ET on weekdays
+  timezone: "America/New_York"
+
+tracking:
+  # Directory for performance logs and trade journal
+  data_dir: "~/.rhz/data"
+  # Compare performance over these windows
+  performance_windows_days: [7, 30, 90, 365]
